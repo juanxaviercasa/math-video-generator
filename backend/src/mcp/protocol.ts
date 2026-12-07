@@ -1,6 +1,7 @@
 import { validateMathProblem } from '../services/math-validation.service.js';
 import { buildQuadraticStoryboard } from '../services/pedagogy.service.js';
 import { SPANISH_VOICES } from '../services/voice-catalog.service.js';
+import { chatGptVideoBrief, chatGptVideoSchema } from '../services/chatgpt-video.service.js';
 import {
   auditWebpageMathOpportunities,
   crawlAndAuditDomain,
@@ -92,6 +93,11 @@ const crawlDomainArgs = {
 };
 
 export const mathMcpTools = [
+  { name: 'get_chatgpt_video_brief', description: 'Devuelve instrucciones y un ejemplo JSON para crear un video educativo local con ChatGPT.', inputSchema: { type: 'object', properties: {}, additionalProperties: false } },
+  { name: 'validate_chatgpt_video_draft', description: 'Valida un guion JSON para el render local con portada y subtítulos.', inputSchema: {
+    type: 'object', properties: { draft: { type: 'object', description: 'Objeto siguiendo el ejemplo de get_chatgpt_video_brief.' } },
+    required: ['draft'], additionalProperties: false,
+  } },
   { name: 'validate_math', description: 'Valida determinísticamente un ejercicio y devuelve la solución verificada si existe; nunca inventa pasos no comprobados.', inputSchema: problemArgs },
   { name: 'preview_quadratic_storyboard', description: 'Obtiene las escenas y narraciones de una cuadrática validada, sin generar ni publicar videos.', inputSchema: problemArgs },
   { name: 'list_neural_voices', description: 'Lista las voces neuronales en español compatibles con el motor de video.', inputSchema: { type: 'object', properties: {}, additionalProperties: false } },
@@ -111,6 +117,13 @@ const errorContent = (message: string) => ({ isError: true, content: [{ type: 't
 async function runTool(name: string, args: unknown): Promise<unknown> {
   if (!args || typeof args !== 'object' || Array.isArray(args)) throw new Error('Se esperan argumentos JSON.');
   const input = args as Record<string, unknown>;
+  if (name === 'get_chatgpt_video_brief') return content(chatGptVideoBrief);
+  if (name === 'validate_chatgpt_video_draft') {
+    const result = chatGptVideoSchema.safeParse(input.draft);
+    return result.success
+      ? content({ valid: true, draft: result.data })
+      : content({ valid: false, issues: result.error.issues });
+  }
   if (name === 'list_neural_voices') return content({ voices: SPANISH_VOICES });
   if (name === 'pipeline_capabilities') return content({
     inputs: ['text', 'image/png', 'image/jpeg', 'image/webp', 'application/pdf', 'html/markdown'],
@@ -119,6 +132,7 @@ async function runTool(name: string, args: unknown): Promise<unknown> {
     macroCategoriesCount: 12,
     kaggleBridgeRoles: ['openjutsu_vision', 'llm_reasoning', 'word_aligner', 'tts_clone'],
     narrative: 'edge-tts Spanish neural voices with measured cue synchronization',
+    localChatGptVideo: { version: 1, command: 'npm run video:chatgpt -- <draft.json>' },
     note: 'MCP tools are read-only. Private video generation requires the app authenticated job API.',
   });
 

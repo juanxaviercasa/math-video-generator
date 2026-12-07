@@ -55,6 +55,7 @@ lerna-debug.log*
 # Local virtualenvs, media outputs, and temporary renders
 /.venv/
 /media/
+/output/chatgpt-video/
 /temp_*/
 /tablas de multiplicar/
 /*.mp4

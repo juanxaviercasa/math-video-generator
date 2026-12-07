@@ -54,6 +54,23 @@ O si estás en modo desarrollo con TypeScript:
 | `validate_math` | Valida determinísticamente un ejercicio matemático (AST, raíces, discriminante) sin alucinar soluciones. | `problem` |
 | `preview_quadratic_storyboard` | Genera las escenas pedagógicas y la narración sincronizada para video Manim 2.2. | `problem` |
 | `list_neural_voices` | Lista las voces neuronales en español compatibles con la narración de video. | Ninguno |
+| `get_chatgpt_video_brief` | Devuelve el formato JSON y los criterios para redactar un video educativo en ChatGPT. | Ninguno |
+| `validate_chatgpt_video_draft` | Valida el JSON antes del render local y devuelve los campos que requieren corrección. | `draft` |
+
+### Videos locales con ChatGPT
+
+1. Pídele a ChatGPT que use `get_chatgpt_video_brief`, redacte un guion a partir de tu ejercicio y lo revise con `validate_chatgpt_video_draft`. Guarda el JSON como `guion.json`. Para trabajar con un modelo sin acceso al MCP, obtén el ejemplo con `npm run --silent video:chatgpt -- --example`.
+2. Si generas imágenes en ChatGPT, guarda los PNG o JPG junto al guion. Usa el nombre del archivo en `image`. Para una gráfica polinómica usa `graph.coefficients` en orden ascendente (por ejemplo, `[-4, 0, 1]` para (x^2-4)). Activa `graph.absolute` para graficar su valor absoluto. Los intervalos `xRange` e `yRange` incluyen cero.
+3. Ejecuta desde la raíz del proyecto:
+
+```bash
+npm run video:chatgpt -- guion.json --validate
+npm run video:chatgpt -- guion.json
+```
+
+El comando usa Manim, LaTeX, FFmpeg con libass y Edge TTS. Instala las dependencias de `backend/python/requirements.txt` en `.venv` o configura `MVG_PYTHON` con la ruta al intérprete. La síntesis de voz necesita conexión a Internet. El flujo usa el guion y las imágenes que entregues desde ChatGPT, por lo que no requiere una clave de la API de OpenAI.
+
+Cada ejecución crea una carpeta en `output/chatgpt-video/` con el MP4 vertical 1080 × 1920, subtítulos incrustados y un SRT editable, un JPG para portada, el guion validado y los metadatos para TikTok y YouTube. La exportación verifica que cada subtítulo tenga voz en el MP4. El comando local se encarga del render. Las herramientas MCP preparan y validan el guion.
 
 ---
 

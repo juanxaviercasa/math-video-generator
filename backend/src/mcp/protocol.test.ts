@@ -8,7 +8,8 @@ const request = async (id: number, method: string, params?: object) =>
 test('MCP initializes and lists read-only math tools for Antigravity, Gemini and ChatGPT', async () => {
   const init = await request(1, 'initialize', { protocolVersion: '2025-06-18' });
   assert.equal((init?.result as { protocolVersion?: string }).protocolVersion, '2025-06-18');
-  assert.equal(mathMcpTools.length, 9);
+  assert.ok(mathMcpTools.some((tool) => tool.name === 'get_chatgpt_video_brief'));
+  assert.ok(mathMcpTools.some((tool) => tool.name === 'validate_chatgpt_video_draft'));
   assert.equal(mathMcpTools.some((tool) => /generate_video|delete|upload/.test(tool.name)), false);
   const list = (await request(2, 'tools/list'))?.result as { tools: { name: string }[] };
   assert.ok(list.tools.some((tool) => tool.name === 'validate_math'));
@@ -17,6 +18,17 @@ test('MCP initializes and lists read-only math tools for Antigravity, Gemini and
   assert.ok(list.tools.some((tool) => tool.name === 'audit_webpage_math_opportunities'));
   assert.ok(list.tools.some((tool) => tool.name === 'generate_widget_embed_code'));
   assert.ok(list.tools.some((tool) => tool.name === 'crawl_and_audit_domain'));
+});
+
+test('MCP validates the local video draft', async () => {
+  const read = (reply: Awaited<ReturnType<typeof request>>) =>
+    JSON.parse((reply?.result as { content: { text: string }[] }).content[0].text);
+  const brief = read(await request(11, 'tools/call', { name: 'get_chatgpt_video_brief' }));
+  const validate = async (draft: unknown) => read(await request(12, 'tools/call', {
+    name: 'validate_chatgpt_video_draft', arguments: { draft },
+  }));
+  assert.equal((await validate(brief.draftExample)).valid, true);
+  assert.equal((await validate({ ...brief.draftExample, cover: { title: 'Portada', image: '../portada.png' } })).valid, false);
 });
 
 test('MCP returns a verified quadratic but never manufactures an unsupported solution', async () => {

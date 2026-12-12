@@ -56,7 +56,7 @@ DEFAULT_CATALOG = [
         "license": "CC0 1.0 Public Domain",
         "duration_s": 217.2,
         "bpm": 85.7,
-        "skip_s": 0.0,
+        "skip_s": 5.0,
         "vocal_clash_mid": 0.24,
         "low_warmth": 0.70,
         "tags": ["history", "epic", "geometry", "documentary", "biography", "triumph", "mystery"],
@@ -131,17 +131,17 @@ DEFAULT_CATALOG = [
 
 # Speech-ducking target gains by 9-part retention beat (calibrated to pair cleanly with carve.mjs --strength 0.40)
 BEAT_VOICE_GAIN = {
-    "hook": 0.44,
-    "super_hook": 0.42,
-    "open_loop": 0.40,
-    "body_1": 0.34,
-    "actor_scene": 0.32,
-    "re_hook_1": 0.40,
-    "body_2": 0.35,
-    "re_hook_2": 0.42,
-    "body_3": 0.45,
-    "body_4": 0.45,
-    "cta": 0.40,
+    "hook": 0.48,
+    "super_hook": 0.46,
+    "open_loop": 0.44,
+    "body_1": 0.38,
+    "actor_scene": 0.36,
+    "re_hook_1": 0.44,
+    "body_2": 0.39,
+    "re_hook_2": 0.46,
+    "body_3": 0.48,
+    "body_4": 0.48,
+    "cta": 0.44,
 }
 
 BEAT_BREATH_GAIN = {

@@ -55,9 +55,16 @@ lerna-debug.log*
 # Local virtualenvs, media outputs, and temporary renders
 /.venv/
 /media/
-/output/chatgpt-video/
+/output/
 /temp_*/
 /tablas de multiplicar/
+/assets/bgm_bank/*.mp3
+/assets/bgm_bank/*.ogg
+/assets/bgm_bank/*.wav
+/_manim_media/
+/Virales/
+/documentos/
+/examenes_uni/
 /*.mp4
 /*.mp3
 /*.wav

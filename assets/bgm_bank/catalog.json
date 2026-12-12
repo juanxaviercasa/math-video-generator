@@ -1,0 +1,201 @@
+[
+  {
+    "id": "pizzicato_curiosity",
+    "file": "cc0_pizzicato_curiosity.mp3",
+    "source_url": "https://cdn.freesound.org/previews/636/636898_2346185-hq.mp3",
+    "license": "CC0 1.0 Public Domain",
+    "duration_s": 79.5,
+    "bpm": 130.4,
+    "skip_s": 0.0,
+    "vocal_clash_mid": 0.09,
+    "low_warmth": 0.88,
+    "tags": [
+      "konigsberg",
+      "puentes",
+      "grafo",
+      "puzzle",
+      "curiosity",
+      "ciclicos",
+      "didactic",
+      "enigma",
+      "dramatic"
+    ],
+    "moods": [
+      "curious",
+      "dramatic",
+      "energetic",
+      "playful"
+    ]
+  },
+  {
+    "id": "komiku_discovery",
+    "file": "cc0_komiku_action_discovery.ogg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Komiku_-_12_-_Action_Discovery.ogg",
+    "license": "CC0 1.0 Public Domain",
+    "duration_s": 99.0,
+    "bpm": 96.8,
+    "skip_s": 0.0,
+    "vocal_clash_mid": 0.01,
+    "low_warmth": 0.99,
+    "tags": [
+      "discovery",
+      "olympiad",
+      "action",
+      "euclides",
+      "primos",
+      "gauss",
+      "triumph"
+    ],
+    "moods": [
+      "triumph",
+      "energetic",
+      "upbeat"
+    ]
+  },
+  {
+    "id": "epic_orchestra",
+    "file": "cc0_epic_orchestra.mp3",
+    "source_url": "https://cdn.freesound.org/previews/218/218744_2376154-hq.mp3",
+    "license": "CC0 1.0 Public Domain",
+    "duration_s": 217.2,
+    "bpm": 85.7,
+    "skip_s": 0.0,
+    "vocal_clash_mid": 0.24,
+    "low_warmth": 0.7,
+    "tags": [
+      "history",
+      "epic",
+      "geometry",
+      "documentary",
+      "biography",
+      "triumph",
+      "mystery"
+    ],
+    "moods": [
+      "dramatic",
+      "triumph",
+      "warm",
+      "historical"
+    ]
+  },
+  {
+    "id": "suspense_hurricane",
+    "file": "cc0_suspense_orchestral_hurricane.mp3",
+    "source_url": "https://cdn.freesound.org/previews/608/608813_3968818-hq.mp3",
+    "license": "CC0 1.0 Public Domain",
+    "duration_s": 116.5,
+    "bpm": 130.4,
+    "skip_s": 13.0,
+    "vocal_clash_mid": 0.65,
+    "low_warmth": 0.31,
+    "tags": [
+      "suspense",
+      "urgency",
+      "millennium",
+      "duel",
+      "crisis",
+      "dramatic"
+    ],
+    "moods": [
+      "suspense",
+      "dramatic",
+      "thriller"
+    ]
+  },
+  {
+    "id": "tension_crescendo",
+    "file": "cc0_suspense_tension_crescendo.mp3",
+    "source_url": "https://cdn.freesound.org/previews/360/360298_6584132-hq.mp3",
+    "license": "CC0 1.0 Public Domain",
+    "duration_s": 94.7,
+    "bpm": 142.9,
+    "skip_s": 0.0,
+    "vocal_clash_mid": 0.71,
+    "low_warmth": 0.11,
+    "tags": [
+      "olympiad",
+      "speed",
+      "puzzle",
+      "challenge",
+      "primes",
+      "modulo"
+    ],
+    "moods": [
+      "energetic",
+      "tension",
+      "fast"
+    ]
+  },
+  {
+    "id": "thriller_documentary",
+    "file": "cc0_thriller_documentary_pack.mp3",
+    "source_url": "https://cdn.freesound.org/previews/435/435370_7043405-hq.mp3",
+    "license": "CC0 1.0 Public Domain",
+    "duration_s": 119.3,
+    "bpm": 110.0,
+    "skip_s": 0.0,
+    "vocal_clash_mid": 0.19,
+    "low_warmth": 0.69,
+    "tags": [
+      "investigation",
+      "conjecture",
+      "enigma",
+      "mysterious",
+      "dark"
+    ],
+    "moods": [
+      "investigation",
+      "mystery",
+      "dark"
+    ]
+  },
+  {
+    "id": "emotional_forgiveness",
+    "file": "cc0_emotional_soundtrack_forgiveness.mp3",
+    "source_url": "https://cdn.freesound.org/previews/478/478246_6900479-hq.mp3",
+    "license": "CC0 1.0 Public Domain",
+    "duration_s": 182.7,
+    "bpm": 90.0,
+    "skip_s": 4.0,
+    "vocal_clash_mid": 0.5,
+    "low_warmth": 0.43,
+    "tags": [
+      "emotional",
+      "biography",
+      "galois",
+      "euler",
+      "sacrifice",
+      "inspiration"
+    ],
+    "moods": [
+      "emotional",
+      "inspiring",
+      "biography"
+    ]
+  },
+  {
+    "id": "piano_documentary",
+    "file": "cc0_piano_documentaries.mp3",
+    "source_url": "https://cdn.freesound.org/previews/731/731621_15695547-hq.mp3",
+    "license": "CC0 1.0 Public Domain",
+    "duration_s": 88.7,
+    "bpm": 96.0,
+    "skip_s": 5.0,
+    "vocal_clash_mid": 0.19,
+    "low_warmth": 0.68,
+    "tags": [
+      "didactic",
+      "functions",
+      "trigonometry",
+      "clean",
+      "teaching",
+      "piano"
+    ],
+    "moods": [
+      "didactic",
+      "calm",
+      "piano",
+      "curious"
+    ]
+  }
+]

@@ -1,0 +1,151 @@
+{
+  "slug": "siete-puentes-konigsberg",
+  "title": "Los 7 Puentes de Königsberg y Recorridos Eulerianos",
+  "aspect_ratio": "9:16",
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 30,
+  "google_flow_project_url": "",
+  "visual_identity": {
+    "hook_card": "CRUZA 7 PUENTES SIN REPETIR",
+    "hook_pill": "EL ENIGMA DE KÖNIGSBERG · 1736",
+    "accent_color": "#FFD426",
+    "stamp": "RECORRIDOS EULERIANOS",
+    "checklist": [
+      "4 VÉRTICES CON GRADO IMPAR (3, 3, 3, 5)",
+      "RECORRIDO EULERIANO EXIGE ≤ 2 IMPARES",
+      "BASE DE GPS, INTERNET Y CIRCUITOS"
+    ],
+    "cta_title": "¿CUÁL SALE DE UN SOLO TRAZO?",
+    "cta_prompt": "COMENTA A O B",
+    "brand_outro": "ZÉNIT MATEMÁTICA"
+  },
+  "script_9_parts": [
+    {
+      "id": "hook",
+      "voice": "es-MX-JorgeNeural",
+      "rate": "-4%",
+      "pitch": "+1Hz",
+      "pause": 0.65,
+      "text": "Imagina esta ciudad partida por un río y siete puentes. El reto parece fácil: crúzalos todos... sin repetir ni uno solo."
+    },
+    {
+      "id": "super_hook",
+      "voice": "es-ES-ElviraNeural",
+      "rate": "-5%",
+      "pitch": "+1Hz",
+      "pause": 0.72,
+      "text": "En mil setecientos treinta y seis, toda Königsberg apostó a lograrlo. Caminaron días bajo la lluvia... y siempre quedaban atrapados frente al último puente."
+    },
+    {
+      "id": "open_loop",
+      "voice": "es-ES-AlvaroNeural",
+      "rate": "-5%",
+      "pitch": "+0Hz",
+      "pause": 0.78,
+      "text": "Había más de cinco mil rutas distintas. ¿Cómo demostró Leonhard Euler desde su casa y en pantuflas... que era imposible?"
+    },
+    {
+      "id": "body_1",
+      "voice": "es-MX-JorgeNeural",
+      "rate": "-6%",
+      "pitch": "+0Hz",
+      "pause": 0.78,
+      "text": "Borró calles y edificios, y dejó solo cuatro puntos: Norte, Sur, Centro y Este, unidos por siete líneas. ¡Así nacieron los grafos!"
+    },
+    {
+      "id": "actor_scene",
+      "speaker": "Leonhard Euler",
+      "is_dialogue": true,
+      "voice": "es-ES-AlvaroNeural",
+      "rate": "-4%",
+      "pitch": "-8Hz",
+      "pause": 0.85,
+      "text": "Deja de gastar zapatos dando vueltas. Si reduces el mapa a puntos y cuentas las líneas de cada zona... el secreto salta al instante."
+    },
+    {
+      "id": "re_hook_1",
+      "voice": "es-ES-ElviraNeural",
+      "rate": "-5%",
+      "pitch": "+2Hz",
+      "pause": 0.72,
+      "text": "¿Cuál es ese secreto? No probó cinco mil caminos... solo miró qué pasa al entrar y salir de una zona."
+    },
+    {
+      "id": "body_2",
+      "voice": "es-MX-JorgeNeural",
+      "rate": "-6%",
+      "pitch": "+0Hz",
+      "pause": 0.8,
+      "text": "Si entras por un puente y sales por otro, gastas dos líneas. Por eso todo punto de paso exige número par; solo inicio y final pueden ser impares."
+    },
+    {
+      "id": "re_hook_2",
+      "voice": "es-ES-ElviraNeural",
+      "rate": "-5%",
+      "pitch": "+1Hz",
+      "pause": 0.70,
+      "text": "Mira qué fácil se ve con lápiz y papel... sin levantar la punta."
+    },
+    {
+      "id": "body_3",
+      "voice": "es-MX-JorgeNeural",
+      "rate": "-6%",
+      "pitch": "+0Hz",
+      "pause": 0.80,
+      "text": "Un cuadrado con sus dos diagonales tiene cuatro esquinas de tres líneas: cuatro impares... ¡imposible en un solo trazo! En cambio, la casita solo tiene dos impares abajo... ¡y sí sale completo!"
+    },
+    {
+      "id": "body_4",
+      "voice": "es-MX-JorgeNeural",
+      "rate": "-6%",
+      "pitch": "+1Hz",
+      "pause": 0.80,
+      "text": "Lo mismo pasaba en Königsberg: tres, tres, tres y cinco puentes, cuatro impares... ¡imposible! Hoy esa misma ley dirige tu ge pe ese, vuelos e internet."
+    },
+    {
+      "id": "cta",
+      "voice": "es-MX-JorgeNeural",
+      "rate": "-4%",
+      "pitch": "+1Hz",
+      "pause": 0.5,
+      "text": "Ahora viene el reto difícil sin levantar el lápiz: entre esta ventana de cuatro cuadros o este escudo con equis, ¿cuál SÍ se puede de un solo trazo? ¡Cuenta bien y comenta A o B!"
+    }
+  ],
+  "flow_scenes": [
+    {
+      "index": 1,
+      "filename": "scene_01_konigsberg_1736.mp4",
+      "mode": "Text to Video",
+      "aspect_ratio": "9:16",
+      "prompt": "Vertical 9:16 cinematic aerial dolly shot over an 18th-century European stone city divided by a wide misty river with two islands and historic wooden and stone arch bridges at golden dawn, warm atmospheric mist, 35mm realism, ultra detailed, no text, no watermarks."
+    },
+    {
+      "index": 2,
+      "filename": "scene_02_euler_study_map.mp4",
+      "mode": "Text to Video",
+      "aspect_ratio": "9:16",
+      "prompt": "Vertical 9:16 dramatic close-up over-the-shoulder shot of an 18th-century mathematician at a candlelit oak table, sketching an old river map on parchment that transforms into glowing golden dots and connecting light lines, shallow depth of field, warm amber and deep navy tones, no readable text, no watermarks."
+    },
+    {
+      "index": 3,
+      "filename": "scene_03_glowing_graph_bridges.mp4",
+      "mode": "Text to Video",
+      "aspect_ratio": "9:16",
+      "prompt": "Vertical 9:16 dark abstract mathematical cinema, camera gliding over a translucent glowing cyan and gold 3D network graph floating above dark water reflections, pulsing light trails tracing paths along luminous edges between four bright nodes, crisp modern scientific aesthetic, no text, no numbers, no watermarks."
+    },
+    {
+      "index": 4,
+      "filename": "scene_04_modern_gps_network.mp4",
+      "mode": "Text to Video",
+      "aspect_ratio": "9:16",
+      "prompt": "Vertical 9:16 cinematic shot transitioning from glowing golden topological graph lines into a sleek futuristic dark-blue illuminated city map network and fiber-optic data highways pulsing from above at night, symbolizing GPS routing and internet graphs, ultra crisp, no text, no watermarks."
+    }
+  ],
+  "default_voice": "es-MX-JorgeNeural",
+  "bgm_mood": "triumph",
+  "actor_clip": "assets/clips/scene_05_euler_speaking.mp4",
+  "actor_name": "LEONHARD EULER · 1736"
+}

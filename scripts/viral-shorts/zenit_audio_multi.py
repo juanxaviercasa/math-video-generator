@@ -132,6 +132,8 @@ def split_sentences_for_pacing(text: str) -> list[tuple[str, float]]:
 TTS_PRONUNCIATIONS = [
     (re.compile(r"\bLeonhard\s+Euler\b", re.I), "Léonard Óiler"),
     (re.compile(r"\bEuler\b", re.I), "Óiler"),
+    (re.compile(r"\bJohann\s+Bernoulli\b", re.I), "Yohan Bernuli"),
+    (re.compile(r"\bBernoulli\b", re.I), "Bernuli"),
 ]
 
 
@@ -146,6 +148,9 @@ def restore_caption_orthography(text: str) -> str:
     out = re.sub(r"\bL[eé]onard\s+[OÓ]iler\b", "Leonhard Euler", text, flags=re.I)
     out = re.sub(r"\b[OÓ]iler\b", "Euler", out, flags=re.I)
     out = re.sub(r"\bL[eé]onard\b", "Leonhard", out, flags=re.I)
+    out = re.sub(r"\bYohan\s+Bernuli\b", "Johann Bernoulli", out, flags=re.I)
+    out = re.sub(r"\bBernuli\b", "Bernoulli", out, flags=re.I)
+    out = re.sub(r"\bYohan\b", "Johann", out, flags=re.I)
     return out
 
 

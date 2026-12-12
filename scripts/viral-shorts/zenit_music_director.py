@@ -377,10 +377,11 @@ def apply_music_director(project_dir: Path, forced_track_id: str | None = None) 
     automation = build_retention_volume_automation(timeline)
 
     segs = {s["id"]: s for s in timeline["segments"]}
-    s_sh, s_ol, s_b1, s_ac, s_r1, s_b2, s_r2, s_b3, s_ct = (
-        segs["super_hook"], segs["open_loop"], segs["body_1"], segs["actor_scene"],
+    s_sh, s_ol, s_b1, s_r1, s_b2, s_r2, s_b3, s_ct = (
+        segs["super_hook"], segs["open_loop"], segs["body_1"],
         segs["re_hook_1"], segs["body_2"], segs["re_hook_2"], segs["body_3"], segs["cta"],
     )
+    s_ac = segs.get("actor_scene")
     s_b4 = segs.get("body_4")
 
     sfx_cues = [
@@ -388,13 +389,16 @@ def apply_music_director(project_dir: Path, forced_track_id: str | None = None) 
         {"file": "whoosh-short.mp3", "start": float(s_sh["start"]), "volume": 0.24, "track": 5},
         {"file": "riser_2s.mp3", "start": max(0.5, float(s_ol["start"]) - 1.9), "volume": 0.24, "track": 7},
         {"file": "whoosh-short.mp3", "start": float(s_b1["start"]), "volume": 0.24, "track": 5},
-        {"file": "snap.mp3", "start": float(s_ac["start"]), "volume": 0.34, "track": 5},
+    ]
+    if s_ac:
+        sfx_cues.append({"file": "snap.mp3", "start": float(s_ac["start"]), "volume": 0.34, "track": 5})
+    sfx_cues.extend([
         {"file": "warning.mp3", "start": float(s_r1["start"]), "volume": 0.24, "track": 5},
         {"file": "badge.mp3", "start": float(s_b2["start"]), "volume": 0.24, "track": 5},
         {"file": "riser_2s.mp3", "start": max(0.5, float(s_b3["start"]) - 1.9), "volume": 0.26, "track": 7},
         {"file": "impact-bass-1.mp3", "start": float((s_b4 or s_b3)["start"]), "volume": 0.30, "track": 5},
         {"file": "sparkle.mp3", "start": float(s_ct["start"]), "volume": 0.28, "track": 5},
-    ]
+    ])
 
     auto_attr = json.dumps(automation, separators=(",", ":")).replace('"', "&quot;")
     lines = [

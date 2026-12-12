@@ -134,6 +134,28 @@ TTS_PRONUNCIATIONS = [
     (re.compile(r"\bEuler\b", re.I), "Óiler"),
     (re.compile(r"\bJohann\s+Bernoulli\b", re.I), "Yohan Bernuli"),
     (re.compile(r"\bBernoulli\b", re.I), "Bernuli"),
+    (re.compile(r"\bChristian\s+Goldbach\b", re.I), "Crístian Góldbaj"),
+    (re.compile(r"\bGoldbach\b", re.I), "Góldbaj"),
+    (re.compile(r"\bHarald\s+Helfgott\b", re.I), "Járald Jélfgot"),
+    (re.compile(r"\bHelfgott\b", re.I), "Jélfgot"),
+    (re.compile(r"\bPierre\s+de\s+Fermat\b", re.I), "Piér de Fermá"),
+    (re.compile(r"\bFermat\b", re.I), "Fermá"),
+    (re.compile(r"\bPoincar[eé]\b", re.I), "Puancaré"),
+    (re.compile(r"\bRiemann\b", re.I), "Ríman"),
+    (re.compile(r"\bNavier[-\s]+Stokes\b", re.I), "Navier Stóuks"),
+    (re.compile(r"\bYang[-\s]+Mills\b", re.I), "Yang Mils"),
+    (re.compile(r"\bBirch[-\s]+Swinnerton[-\s]+Dyer\b", re.I), "Birch Suínerton Dáyer"),
+    (re.compile(r"\barXiv\b", re.I), "árcajv"),
+    (re.compile(r"\bDisquisitiones\s+Arithmeticae\b", re.I), "Disquisiciónes Aritméticae"),
+    (re.compile(r"\b[EÉ]variste\s+Galois\b", re.I), "Evaríst Galuá"),
+    (re.compile(r"\bGalois\b", re.I), "Galuá"),
+    (re.compile(r"\bJoseph\s+Liouville\b", re.I), "Yósef Li-u-víl"),
+    (re.compile(r"\bLiouville\b", re.I), "Li-u-víl"),
+    (re.compile(r"\bPolytechnique\b", re.I), "Politécnic"),
+    (re.compile(r"\b[EÉ]tienne\s+Midy\b", re.I), "Etién Midí"),
+    (re.compile(r"\bMidy\b", re.I), "Midí"),
+    (re.compile(r"\bP\s+vs\.?\s+NP\b", re.I), "pe contra ene pe"),
+    (re.compile(r"\bQR\b"), "ku érre"),
 ]
 
 
@@ -145,12 +167,46 @@ def to_tts_phonetic(text: str) -> str:
 
 
 def restore_caption_orthography(text: str) -> str:
-    out = re.sub(r"\bL[eé]onard\s+[OÓ]iler\b", "Leonhard Euler", text, flags=re.I)
-    out = re.sub(r"\b[OÓ]iler\b", "Euler", out, flags=re.I)
-    out = re.sub(r"\bL[eé]onard\b", "Leonhard", out, flags=re.I)
-    out = re.sub(r"\bYohan\s+Bernuli\b", "Johann Bernoulli", out, flags=re.I)
-    out = re.sub(r"\bBernuli\b", "Bernoulli", out, flags=re.I)
-    out = re.sub(r"\bYohan\b", "Johann", out, flags=re.I)
+    restorations = [
+        (r"\bL[eé]onard\s+[OÓ]iler\b", "Leonhard Euler"),
+        (r"\b[OÓ]iler\b", "Euler"),
+        (r"\bL[eé]onard\b", "Leonhard"),
+        (r"\bYohan\s+Bernuli\b", "Johann Bernoulli"),
+        (r"\bBernuli\b", "Bernoulli"),
+        (r"\bYohan\b", "Johann"),
+        (r"\bCr[ií]stian\s+G[oó]ldbaj\b", "Christian Goldbach"),
+        (r"\bG[oó]ldbaj\b", "Goldbach"),
+        (r"\bCr[ií]stian\b", "Christian"),
+        (r"\bJ[aá]rald\s+J[eé]lfgot\b", "Harald Helfgott"),
+        (r"\bJ[eé]lfgot\b", "Helfgott"),
+        (r"\bJ[aá]rald\b", "Harald"),
+        (r"\bPi[eé]r\s+de\s+Ferm[aá]\b", "Pierre de Fermat"),
+        (r"\bFerm[aá]\b", "Fermat"),
+        (r"\bPi[eé]r\b", "Pierre"),
+        (r"\bPuancar[eé]\b", "Poincaré"),
+        (r"\bR[ií]man\b", "Riemann"),
+        (r"\bNavier\s+St[oó]uks\b", "Navier-Stokes"),
+        (r"\bSt[oó]uks\b", "Stokes"),
+        (r"\bYang\s+Mils\b", "Yang-Mills"),
+        (r"\bBirch\s+Su[ií]nerton\s+D[aá]yer\b", "Birch-Swinnerton-Dyer"),
+        (r"\b[aá]rcajv\b", "arXiv"),
+        (r"\bDisquisici[oó]nes\s+Aritm[eé]ticae\b", "Disquisitiones Arithmeticae"),
+        (r"\bEvar[ií]st\s+Galu[aá]\b", "Évariste Galois"),
+        (r"\bGalu[aá]\b", "Galois"),
+        (r"\bEvar[ií]st\b", "Évariste"),
+        (r"\bY[oó]sef\s+Li-u-v[ií]l\b", "Joseph Liouville"),
+        (r"\bLi-u-v[ií]l\b", "Liouville"),
+        (r"\bY[oó]sef\b", "Joseph"),
+        (r"\bPolit[eé]cnic\b", "Polytechnique"),
+        (r"\bEti[eé]n\s+Mid[ií]\b", "Étienne Midy"),
+        (r"\bMid[ií]\b", "Midy"),
+        (r"\bEti[eé]n\b", "Étienne"),
+        (r"\bpe\s+contra\s+ene\s+pe\b", "P vs NP"),
+        (r"\bku\s+[eé]rre\b", "QR"),
+    ]
+    out = text
+    for pat, repl in restorations:
+        out = re.sub(pat, repl, out, flags=re.I)
     return out
 
 
